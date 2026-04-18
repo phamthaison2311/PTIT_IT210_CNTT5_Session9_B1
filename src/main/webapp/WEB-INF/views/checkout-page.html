@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang Thanh Toán</title>
+    <style>
+        body { font-family: sans-serif; margin: 50px; line-height: 1.6; }
+        .container { max-width: 600px; margin: auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .message { color: #2c3e50; font-weight: bold; font-size: 1.2em; }
+        .btn { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #27ae60; color: white; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>RikkeiMall - Giỏ hàng của bạn</h2>
+    <hr>
+
+    <p class="message" th:text="${message}"></p>
+
+    <ul th:if="${session.myCart != null}">
+        <li th:each="id : ${session.myCart}">
+            Mã sản phẩm: <span th:text="${id}"></span>
+        </li>
+    </ul>
+
+    <a href="/products" class="btn">Tiếp tục mua sắm</a>
+</div>
+
+</body>
+</html>
